@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build Islamic business apps that align faith with profit through strategic storytelling" />
+  <meta name="author" content="Zaid Adib Ansari" />
+  <meta name="keywords" content="Islamic business, Muslim entrepreneurs, halal business, Islamic apps, creed to commerce" />
+  <title>Creed-to-Commerce Toolkit | By Zaid Adib Ansari</title>
+
+  <style>
+    /* =========
+       UI REFRESH (Dark Green + White, modern depth, better spacing, focus/hover, mobile polish)
+       ========= */
+
+    :root{
+      --bg0:#061a13;
+      --bg1:#071f17;
+      --panel:#ffffff;
+      --panel2:#f6fffb;
+      --ink:#0f172a;
+      --muted:#4b5563;
+
+      --g900:#064e3b;
+      --g800:#065f46;
+      --g700:#047857;
+      --g600:#059669;
+      --g500:#10b981;
+      --g200:#bbf7d0;
+      --g100:#dcfce7;
+
+      --line:#d1fae5;
+      --shadow: 0 18px 60px rgba(6,95,70,.18);
+      --shadow2: 0 10px 30px rgba(6,95,70,.14);
+      --radius: 18px;
+      --radius2: 14px;
+      --radius3: 12px;
+      --ring: 0 0 0 4px rgba(16,185,129,.22);
+
+      --gold:#d97706;
+      --blue:#2563eb;
+
+      --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      font-family: var(--font);
+      line-height: 1.6;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 15% 0%, rgba(16,185,129,.25), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(5,150,105,.18), transparent 60%),
+        linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 30%, #ffffff 100%);
+      padding: 20px;
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top subtle brand bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 10px 12px;
+      margin: 6px 0 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(209,250,229,.9);
+      box-shadow: 0 10px 30px rgba(6,95,70,.08);
+      backdrop-filter: blur(8px);
+    }
+    .topbar .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(5,150,105,.12), rgba(16,185,129,.10));
+      border: 1px solid rgba(209,250,229,.9);
+      color: var(--g800);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .topbar .hint{
+      font-size: 12px;
+      color: #0f3d2f;
+      opacity: .9;
+      text-align:right;
+    }
+
+    /* Bismillah Header */
+    .bismillah{
+      text-align:center;
+      padding: 18px 16px 6px;
+      margin-bottom: 10px;
+    }
+    .bismillah-arabic{
+      font-family: var(--serif);
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: 28px;
+      color: var(--g800);
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+    }
+    .bismillah-english{
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--g600);
+      font-weight: 600;
+    }
+
+    /* Main Title Card */
+    .title-card{
+      position: relative;
+      overflow:hidden;
+      border-radius: var(--radius);
+      padding: 26px 26px;
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(900px 280px at 30% 0%, rgba(255,255,255,.22), transparent 60%),
+        linear-gradient(135deg, #064e3b 0%, #059669 45%, #10b981 100%);
+    }
+    .title-card::after{
+      content:"";
+      position:absolute;
+      inset:-60px -80px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 58%);
+      transform: rotate(18deg);
+      pointer-events:none;
+    }
+    .title-card h1{
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: .2px;
+      text-shadow: 0 10px 30px rgba(0,0,0,.16);
+      margin-bottom: 10px;
+    }
+    .title-card .subtitle{
+      color: rgba(220,252,231,.95);
+      font-size: 16px;
+      max-width: 62ch;
+    }
+
+    .creator-badge{
+      margin-top: 14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+      backdrop-filter: blur(6px);
+    }
+    .creator-dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 0 0 4px rgba(16,185,129,.22);
+      flex-shrink:0;
+    }
+    .creator-badge p{
+      margin:0;
+      font-size: 13px;
+      color:#fff;
+      font-weight: 700;
+      letter-spacing:.1px;
+    }
+
+    /* Author Credit */
+    .author-credit{
+      text-align:center;
+      margin: 14px 0 18px;
+      color: var(--g700);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing:.3px;
+    }
+
+    /* Progress Steps Card */
+    .progress-card{
+      background: rgba(255,255,255,.86);
+      border-radius: var(--radius);
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: var(--shadow2);
+      padding: 16px 16px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .steps-container{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .step-wrapper{
+      display:flex;
+      align-items:center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-icon{
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 20px;
+      transition: transform .18s ease, box-shadow .18s ease;
+      user-select:none;
+    }
+    .step-icon.completed{
+      background: linear-gradient(135deg, var(--g700), var(--g500));
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(5,150,105,.26);
+    }
+    .step-icon.active{
+      background: linear-gradient(135deg, #0f3d2f, #0b7a5c);
+      color:#fff;
+      box-shadow: 0 12px 26px rgba(6,95,70,.28);
+      transform: translateY(-1px);
+    }
+    .step-icon.inactive{
+      background: #f3f4f6;
+      color: #9ca3af;
+      border: 1px solid #e5e7eb;
+    }
+
+    .step-title{
+      font-size: 11px;
+      font-weight: 800;
+      text-align:center;
+      color:#6b7280;
+      line-height:1.2;
+      max-width: 120px;
+    }
+    .step-title.active{ color: var(--g900); }
+    .step-line{
+      height: 6px;
+      flex: 1;
+      margin: 0 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow:hidden;
+      position:relative;
+    }
+    .step-line.completed{
+      background: linear-gradient(90deg, var(--g700), var(--g500));
+    }
+
+    /* Content Card */
+    .content-card{
+      background: rgba(255,255,255,.92);
+      border-radius: var(--radius);
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Step content wrapper (subtle header) */
+    .step-shell{
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfffd 100%);
+      border: 1px solid rgba(209,250,229,.9);
+      box-shadow: 0 10px 24px rgba(6,95,70,.08);
+      overflow:hidden;
+    }
+    .step-shell-header{
+      padding: 14px 14px 12px;
+      background:
+        linear-gradient(135deg, rgba(5,150,105,.10), rgba(16,185,129,.06));
+      border-bottom: 1px solid rgba(209,250,229,.9);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .step-shell-title{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .step-shell-title h2{
+      font-size: 16px;
+      font-weight: 950;
+      color: var(--g900);
+      letter-spacing: .2px;
+    }
+    .step-shell-title p{
+      font-size: 12px;
+      color: #0f3d2f;
+      opacity: .85;
+      max-width: 72ch;
+    }
+    .step-shell-body{
+      padding: 14px;
+    }
+
+    /* Foundation Step Styles */
+    .gradient-box{
+      background: linear-gradient(135deg, rgba(220,252,231,.9), rgba(236,253,245,.65));
+      padding: 14px;
+      border-radius: var(--radius3);
+      border: 1px solid rgba(209,250,229,.9);
+      box-shadow: 0 10px 22px rgba(6,95,70,.07);
+      margin-bottom: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .gradient-box::after{
+      content:"";
+      position:absolute;
+      inset:auto -60px -80px auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(16,185,129,.22), transparent 62%);
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+    .gradient-box h3{
+      font-size: 18px;
+      font-weight: 950;
+      color: var(--g900);
+      margin-bottom: 6px;
+      letter-spacing:.2px;
+    }
+
+    .principle-card{
+      background: #fff;
+      padding: 14px;
+      border-radius: var(--radius3);
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 10px 22px rgba(6,95,70,.08);
+      margin-bottom: 12px;
+    }
+    .principle-card h4{
+      font-weight: 950;
+      font-size: 16px;
+      color: var(--g800);
+      margin-bottom: 6px;
+      letter-spacing:.15px;
+    }
+    .principle-card .description{
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .application-box{
+      background: linear-gradient(135deg, rgba(16,185,129,.10), rgba(220,252,231,.70));
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(209,250,229,.95);
+    }
+    .application-box p:first-child{
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--g900);
+      margin-bottom: 3px;
+      letter-spacing:.2px;
+    }
+    .application-box p:last-child{
+      font-size: 12.5px;
+      color: #0f3d2f;
+    }
+
+    .advantage-box{
+      background: linear-gradient(135deg, rgba(245,158,11,.14), rgba(254,243,199,.80));
+      padding: 14px;
+      border-radius: var(--radius3);
+      border: 1px solid rgba(245,158,11,.35);
+      box-shadow: 0 12px 28px rgba(217,119,6,.14);
+      margin-top: 14px;
+    }
+    .advantage-box h4{
+      font-weight: 950;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #78350f;
+    }
+    .advantage-list{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      list-style:none;
+      margin-top: 10px;
+    }
+    .advantage-list li{
+      display:flex;
+      align-items:flex-start;
+      gap: 10px;
+      color: #374151;
+      font-size: 13px;
+    }
+    .checkmark{
+      color: var(--g600);
+      font-size: 18px;
+      line-height: 1.1;
+      flex-shrink:0;
+      margin-top: 1px;
+    }
+
+    /* Assessment Step Styles */
+    .assessment-box{
+      background: #fff;
+      padding: 14px;
+      border-radius: var(--radius3);
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 10px 22px rgba(6,95,70,.08);
+    }
+    .assessment-box h3{
+      font-size: 18px;
+      font-weight: 950;
+      color: var(--g900);
+      margin-bottom: 8px;
+      letter-spacing:.2px;
+    }
+    .question-section{ margin-bottom: 14px; }
+    .question-label{
+      display:block;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--g900);
+      margin-bottom: 10px;
+      letter-spacing:.15px;
+    }
+
+    .option-button{
+      width: 100%;
+      padding: 12px 12px;
+      text-align:left;
+      border-radius: 14px;
+      border: 1px solid rgba(209,250,229,.95);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfffd 100%);
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      box-shadow: 0 10px 18px rgba(6,95,70,.06);
+    }
+    .option-button:hover{
+      border-color: rgba(16,185,129,.65);
+      box-shadow: 0 14px 26px rgba(6,95,70,.10);
+      transform: translateY(-1px);
+    }
+    .option-button:focus{
+      outline:none;
+      box-shadow: var(--ring), 0 16px 28px rgba(6,95,70,.12);
+    }
+    .option-button.selected{
+      border-color: rgba(5,150,105,.85);
+      background: linear-gradient(135deg, rgba(220,252,231,.9), rgba(236,253,245,.65));
+      box-shadow: 0 16px 32px rgba(6,95,70,.14);
+    }
+    .option-button.selected span{
+      color: var(--g900);
+      font-weight: 900;
+    }
+
+    /* Concept Step Styles */
+    .concept-card{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(209,250,229,.95);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfffd 100%);
+      cursor:pointer;
+      margin-bottom: 10px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      box-shadow: 0 10px 18px rgba(6,95,70,.06);
+    }
+    .concept-card:hover{
+      border-color: rgba(16,185,129,.65);
+      box-shadow: 0 18px 34px rgba(6,95,70,.12);
+      transform: translateY(-1px);
+    }
+    .concept-card.selected{
+      border-color: rgba(5,150,105,.85);
+      background: linear-gradient(135deg, rgba(220,252,231,.92), rgba(236,253,245,.72));
+      box-shadow: 0 22px 44px rgba(6,95,70,.16);
+    }
+
+    .concept-header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 8px;
+    }
+    .concept-header h4{
+      font-weight: 950;
+      font-size: 16px;
+      color: #0f172a;
+      letter-spacing:.15px;
+    }
+    .concept-card.selected .concept-header h4{ color: var(--g900); }
+    .selected-check{ color: var(--g600); font-size: 20px; }
+
+    .concept-detail{
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .features-list{
+      list-style:none;
+      margin-bottom: 10px;
+    }
+    .features-list li{
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      align-items:flex-start;
+      margin-bottom: 4px;
+      gap:8px;
+    }
+    .bullet{ color: var(--g600); margin-top: 1px; }
+
+    .empty-state{
+      text-align:center;
+      padding: 18px 0;
+      color: #6b7280;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Story Step Styles */
+    .selected-concept-box{
+      background: linear-gradient(135deg, rgba(220,252,231,.92), rgba(236,253,245,.72));
+      padding: 12px 12px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 10px 18px rgba(6,95,70,.08);
+    }
+    .selected-concept-box p:first-child{
+      font-weight: 950;
+      color: var(--g900);
+      margin-bottom: 6px;
+      font-size: 12px;
+      letter-spacing:.2px;
+    }
+    .selected-concept-box p:last-child{
+      font-size: 16px;
+      font-weight: 950;
+      color: var(--g700);
+      letter-spacing:.15px;
+    }
+
+    .story-card{
+      background: #fff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 10px 18px rgba(6,95,70,.06);
+      margin-bottom: 10px;
+    }
+    .story-card h4{
+      font-weight: 950;
+      font-size: 16px;
+      color: var(--g900);
+      margin-bottom: 8px;
+      letter-spacing:.15px;
+    }
+    .story-detail{
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .story-detail strong{ color: #374151; }
+    .conversion-path{
+      font-size: 13px;
+      color: #134e4a;
+      font-weight: 800;
+    }
+    .conversion-path strong{ color: #0f3d2f; }
+
+    /* Action Plan */
+    .action-header{
+      background:
+        radial-gradient(900px 240px at 30% 0%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, #064e3b 0%, #059669 50%, #10b981 100%);
+      color:#fff;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(6,95,70,.22);
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,.20);
+    }
+    .action-header h3{
+      font-size: 18px;
+      font-weight: 950;
+      margin-bottom: 6px;
+      letter-spacing:.2px;
+    }
+    .action-header p{
+      color: rgba(220,252,231,.92);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .action-section{
+      background: #fff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 10px 22px rgba(6,95,70,.08);
+      margin-bottom: 12px;
+      position: relative;
+      overflow:hidden;
+    }
+    .action-section::after{
+      content:"";
+      position:absolute;
+      inset:auto -60px -90px auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle at 30% 30%, rgba(16,185,129,.18), transparent 60%);
+      transform: rotate(-10deg);
+      pointer-events:none;
+    }
+    .action-section.green{ border-left: 5px solid var(--g600); }
+    .action-section.teal{ border-left: 5px solid var(--g500); }
+    .action-section.gold{
+      border-left: 5px solid var(--gold);
+    }
+    .action-section h4{
+      font-weight: 950;
+      font-size: 16px;
+      color: var(--g900);
+      margin-bottom: 10px;
+      letter-spacing:.15px;
+    }
+    .action-section.gold h4{ color: #92400e; }
+
+    .action-list{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .action-item{
+      display:flex;
+      align-items:flex-start;
+      gap: 10px;
+    }
+    .action-icon{
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink:0;
+      border: 1px solid rgba(209,250,229,.95);
+      background: linear-gradient(180deg, #fff 0%, #fbfffd 100%);
+      box-shadow: 0 10px 18px rgba(6,95,70,.06);
+    }
+    .action-icon.green{ color: var(--g700); }
+    .action-icon.teal{ color: var(--g600); }
+    .action-icon.gold{ color: var(--gold); }
+
+    .action-item-title{
+      font-weight: 950;
+      color: #0f172a;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    .action-item-desc{
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .kpi-box{
+      background: linear-gradient(135deg, rgba(220,252,231,.62), rgba(236,253,245,.72));
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: 0 12px 26px rgba(6,95,70,.10);
+      margin-bottom: 6px;
+    }
+    .kpi-box h4{
+      font-weight: 950;
+      font-size: 15px;
+      color: var(--g900);
+      margin-bottom: 6px;
+      letter-spacing:.15px;
+    }
+    .kpi-box p{
+      color: #0f3d2f;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      opacity:.92;
+    }
+    .kpi-list{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      font-size: 13px;
+      color: #0f3d2f;
+      font-weight: 750;
+    }
+
+    /* Navigation */
+    .navigation{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nav-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 950;
+      border: 1px solid rgba(209,250,229,.95);
+      cursor:pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, opacity .15s ease;
+      min-height: 46px;
+      width: 100%;
+      max-width: 220px;
+      user-select:none;
+    }
+    .nav-btn.prev{
+      background: #fff;
+      color: var(--g700);
+      box-shadow: 0 12px 22px rgba(6,95,70,.10);
+    }
+    .nav-btn.next{
+      background: linear-gradient(135deg, #064e3b, #059669, #10b981);
+      color:#fff;
+      border-color: rgba(255,255,255,.12);
+      box-shadow: 0 18px 38px rgba(6,95,70,.22);
+    }
+
+    .nav-btn:not(:disabled):hover{
+      transform: translateY(-1px);
+      box-shadow: 0 22px 44px rgba(6,95,70,.18);
+      border-color: rgba(16,185,129,.65);
+    }
+    .nav-btn:focus{
+      outline:none;
+      box-shadow: var(--ring), 0 22px 44px rgba(6,95,70,.18);
+    }
+    .nav-btn:disabled{
+      opacity: .55;
+      cursor:not-allowed;
+      box-shadow: none;
+      transform:none;
+    }
+
+    /* Footer */
+    .footer{
+      text-align:center;
+      padding: 16px;
+      background: rgba(255,255,255,.88);
+      border-radius: var(--radius);
+      border: 1px solid rgba(209,250,229,.95);
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(8px);
+    }
+    .footer .framework{
+      font-weight: 950;
+      color: var(--g900);
+      letter-spacing:.2px;
+    }
+    .footer .tagline{
+      font-size: 12px;
+      margin-top: 4px;
+      color: #0f3d2f;
+      opacity:.85;
+      font-weight: 800;
+    }
+    .footer hr{
+      border:none;
+      border-top: 1px solid rgba(209,250,229,.95);
+      margin: 12px 0;
+    }
+    .footer .creator-name{
+      font-size: 14px;
+      font-weight: 950;
+      color: var(--g900);
+    }
+    .footer .company{
+      font-size: 12px;
+      color: #0f3d2f;
+      opacity:.9;
+      font-weight: 800;
+    }
+    .footer .version{
+      margin-top: 10px;
+      font-size: 11px;
+      color: #0f3d2f;
+      opacity:.75;
+      font-weight: 800;
+    }
+    .footer .dua{
+      margin-top: 10px;
+      font-weight: 950;
+      color: var(--g800);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+    .footer .dua-english{
+      font-size: 12px;
+      color: #0f3d2f;
+      opacity:.8;
+      font-weight: 800;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px){
+      body{ padding: 14px; }
+      .title-card{ padding: 20px; }
+      .title-card h1{ font-size: 26px; }
+      .title-card .subtitle{ font-size: 14px; }
+      .bismillah-arabic{ font-size: 22px; }
+
+      .steps-container{
+        gap: 6px;
+      }
+      .step-icon{ width: 40px; height: 40px; font-size: 18px; }
+      .step-title{ font-size: 10px; max-width: 88px; }
+      .step-line{ margin: 0 6px; height: 6px; }
+
+      .navigation{
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-btn{
+        max-width: none;
+      }
+      .topbar{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .topbar .hint{ text-align:left; }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="pill">🟢 Dark Green UI • Modern • Accessible</div>
+      <div class="hint">Use “Next” to move step-by-step. Complete required selections to proceed.</div>
+    </div>
+
+    <!-- Bismillah Header -->
+    <div class="bismillah">
+      <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="bismillah-english">In the name of Allah, the Most Gracious, the Most Merciful</div>
+    </div>
+
+    <!-- Main Title Card -->
+    <div class="title-card">
+      <h1>Creed-to-Commerce Toolkit</h1>
+      <p class="subtitle">Build Islamic business apps that align faith with profit through strategic storytelling</p>
+      <div class="creator-badge">
+        <span class="creator-dot" aria-hidden="true"></span>
+        <p>Created by <strong>Zaid Adib Ansari</strong></p>
+      </div>
+    </div>
+
+    <!-- Author Credit -->
+    <div class="author-credit">The Balanced Middle Path Academy, LLC</div>
+
+    <!-- Progress Steps -->
+    <div class="progress-card">
+      <div class="steps-container" id="stepsContainer"></div>
+    </div>
+
+    <!-- Content Card -->
+    <div class="content-card">
+      <div class="step-shell">
+        <div class="step-shell-header">
+          <div class="step-shell-title">
+            <h2 id="stepHeaderTitle">Step</h2>
+            <p id="stepHeaderDesc">Follow the guided flow to generate a faith-aligned app concept and launch plan.</p>
+          </div>
+          <div class="pill" id="stepPill">Step 1 of 5</div>
+        </div>
+        <div class="step-shell-body">
+          <div id="stepContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+      <button class="nav-btn prev" id="prevBtn" onclick="previousStep()">← Previous</button>
+      <button class="nav-btn next" id="nextBtn" onclick="nextStep()">Next →</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p class="framework">Creed-to-Commerce Framework</p>
+      <p class="tagline">Building Islamic businesses with purpose and profit</p>
+      <hr />
+      <p class="creator-name">Created by Zaid Adib Ansari</p>
+      <p class="company">The Balanced Middle Path Academy, LLC</p>
+      <p class="company">Balanced Middle Path Solutions (BMPS)</p>
+      <p class="version">Version 1.0 | November 2024</p>
+      <p class="dua">بارك الله فيكم</p>
+      <p class="dua-english">(May Allah bless you)</p>
+    </div>
+  </div>
+
+  <script>
+    // Application State
+    let currentStep = 0;
+    let assessmentData = {
+      primaryFocus: null,
+      audienceSize: null,
+      techLevel: null
+    };
+    let selectedConcept = null;
+
+    // Data
+    const steps = [
+      { title: "Islamic Business Foundation", icon: "📚" },
+      { title: "Market Assessment", icon: "🎯" },
+      { title: "App Concept Generator", icon: "💡" },
+      { title: "Story Framework", icon: "👥" },
+      { title: "Action Plan", icon: "📈" }
+    ];
+
+    const stepDescriptions = [
+      "Ground your business thinking in core Islamic principles before you choose tools or tactics.",
+      "Answer three quick questions so the toolkit can recommend a best-fit direction.",
+      "Choose an app concept that aligns with your goals and Islamic value proposition.",
+      "Select a story path that connects faith, struggle, and practical solution-building.",
+      "Walk away with a simple build-launch-grow plan that protects intention and impact."
+    ];
+
+    const islamicPrinciples = [
+      {
+        name: "Tawhid (Unity of Purpose)",
+        description: "Every business decision reflects worship through right intention",
+        businessApplication: "Align all activities with serving Allah through serving creation"
+      },
+      {
+        name: "Amanah (Trust/Responsibility)",
+        description: "Business as stewardship of Allah's resources",
+        businessApplication: "Build transparency and accountability in every process"
+      },
+      {
+        name: "Adl (Justice)",
+        description: "Trust in Allah's provision while taking practical action",
+        businessApplication: "Balance effort and reliance on Allah in business planning"
+      },
+      {
+        name: "Ummah (Community)",
+        description: "Individual success serves collective benefit",
+        businessApplication: "Create businesses that strengthen the Muslim community"
+      },
+      {
+        name: "Niyyah (Business Planning)",
+        description: "Every action begins with proper intention",
+        businessApplication: "Halal revenue streams with community impact"
+      }
+    ];
+
+    const appConcepts = [
+      {
+        name: "Halal Income Tracker",
+        foundation: "Combines financial discipline with Islamic accountability",
+        features: ["Islamic financial planning", "Halal/Haram income tracking", "Zakat integration", "Barakah measurement"],
+        targetAudience: "Muslim entrepreneurs starting new ventures"
+      },
+      {
+        name: "Dua Reminders",
+        foundation: "Technology supporting spiritual connection",
+        features: ["Context-aware dua suggestions", "Daily dua tracking", "Community sharing", "Progress visualization"],
+        targetAudience: "Busy Muslims seeking consistent spiritual practice"
+      },
+      {
+        name: "Rizq Tracker",
+        foundation: "Trust in Allah's provision while taking practical means",
+        features: ["Islamic financial planning", "Halal/Haram income tracking", "Zakat integration", "Barakah measurement"],
+        targetAudience: "Muslim business owners managing finances"
+      },
+      {
+        name: "Ummah Market Validator",
+        foundation: "Serving community through beneficial commerce",
+        features: ["Community needs assessment", "Islamic market compliance", "Impact measurement", "Ummah feedback"],
+        targetAudience: "Muslim professionals and entrepreneurs"
+      },
+      {
+        name: "Barakah Daily Habits",
+        foundation: "Muslim professionals integrating faith into daily work",
+        features: ["Prayer-integrated scheduling", "Dhikr reminders", "Islamic time management", "Spiritual KPIs"],
+        targetAudience: "Muslim professionals seeking faith-work balance"
+      },
+      {
+        name: "The Halal Hustle",
+        foundation: "Ethical entrepreneurship within Islamic bounds",
+        features: ["Halal business opportunities", "Islamic compliance checking", "Mentorship connections", "Community support"],
+        targetAudience: "Young Muslims starting businesses"
+      }
+    ];
+
+    const storyTemplates = [
+      {
+        title: "The Migration Story",
+        framework: "From struggle (Makkah) to success (Madinah) through faith",
+        conversionPath: "Prophet's Business Journey"
+      },
+      {
+        title: "The Day I Realized My 'Hustle' Contradicted My Tawakkul",
+        framework: "Personal crisis leading to Islamic solution",
+        conversionPath: "Niyyah Business Planner"
+      },
+      {
+        title: "How Islamic Financial Principles Saved My Business",
+        framework: "Contrast between conventional and Islamic approaches",
+        conversionPath: "Rizq Tracker"
+      },
+      {
+        title: "Why Muslim Entrepreneurs Track Money Differently",
+        framework: "Educational approach showing Islamic distinction",
+        conversionPath: "Rizq Tracker"
+      },
+      {
+        title: "The Business That Failed Because It Only Served Me",
+        framework: "Community-focused transformation",
+        conversionPath: "Ummah Market Validator"
+      },
+      {
+        title: "How Community-First Thinking 10x'd My Revenue",
+        framework: "Success through service",
+        conversionPath: "Ummah Economics Series"
+      },
+      {
+        title: "From Modern Business Plans to 'Would-Think-of-It' Plans",
+        framework: "Comparison framework",
+        conversionPath: "What Would Prophet ﷺ Do Framework"
+      }
+    ];
+
+    // Helper Functions
+    function canProceed() {
+      if (currentStep === 1) {
+        return assessmentData.primaryFocus && assessmentData.audienceSize && assessmentData.techLevel;
+      }
+      if (currentStep === 2) {
+        return selectedConcept !== null;
+      }
+      return true;
+    }
+
+    function getGeneratedConcepts() {
+      if (!assessmentData.primaryFocus) return [];
+
+      let filtered = appConcepts.filter(concept => {
+        if (assessmentData.primaryFocus === "starting" && concept.name.includes("Halal")) return true;
+        if (assessmentData.primaryFocus === "validating" && concept.name.includes("Ummah")) return true;
+        if (assessmentData.primaryFocus === "scaling" && concept.name.includes("Rizq")) return true;
+        return false;
+      });
+
+      return filtered.length > 0 ? filtered : appConcepts.slice(0, 3);
+    }
+
+    function getStoryFramework() {
+      if (!selectedConcept) return [];
+
+      let filtered = storyTemplates.filter(template => {
+        return template.conversionPath.includes(selectedConcept.name.split(" ")[0]);
+      });
+
+      return filtered.length > 0 ? filtered : storyTemplates.slice(0, 3);
+    }
+
+    function setStepHeader() {
+      const titleEl = document.getElementById("stepHeaderTitle");
+      const descEl = document.getElementById("stepHeaderDesc");
+      const pillEl = document.getElementById("stepPill");
+      if (!titleEl || !descEl || !pillEl) return;
+
+      titleEl.textContent = steps[currentStep].title;
+      descEl.textContent = stepDescriptions[currentStep] || "";
+      pillEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    }
+
+    // Render Functions
+    function renderProgressSteps() {
+      const container = document.getElementById("stepsContainer");
+      let html = "";
+
+      steps.forEach((step, index) => {
+        const isActive = index === currentStep;
+        const isCompleted = index < currentStep;
+
+        let iconClass = "inactive";
+        let titleClass = "inactive";
+
+        if (isCompleted) {
+          iconClass = "completed";
+        } else if (isActive) {
+          iconClass = "active";
+          titleClass = "active";
+        }
+
+        html += `
+          <div class="step-wrapper">
+            <div class="step">
+              <div class="step-icon ${iconClass}">${step.icon}</div>
+              <span class="step-title ${titleClass}">${step.title}</span>
+            </div>
+            ${index < steps.length - 1 ? `<div class="step-line ${index < currentStep ? "completed" : ""}"></div>` : ""}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      setStepHeader();
+    }
+
+    function renderFoundationStep() {
+      return `
+        <div class="gradient-box">
+          <h3>Islamic Business Foundation</h3>
+          <p style="color:#374151; margin-bottom: .25rem; position:relative;">
+            Unlike traditional business tools that focus on isolated pain points, Islamic entrepreneurship
+            begins with establishing the spiritual foundation that guides all business decisions.
+          </p>
+        </div>
+
+        ${islamicPrinciples.map(principle => `
+          <div class="principle-card">
+            <h4>${principle.name}</h4>
+            <p class="description">${principle.description}</p>
+            <div class="application-box">
+              <p>Business Application</p>
+              <p>${principle.businessApplication}</p>
+            </div>
+          </div>
+        `).join("")}
+
+        <div class="advantage-box">
+          <h4>The Creed-to-Commerce Advantage</h4>
+          <p style="color:#374151; margin-bottom:.5rem;">
+            When Muslim entrepreneurs ground their business decisions in Islamic principles first, they create ventures that are:
+          </p>
+          <ul class="advantage-list">
+            <li><span class="checkmark">✓</span><span><strong>Spiritually aligned</strong> — Business becomes worship through right intention</span></li>
+            <li><span class="checkmark">✓</span><span><strong>Community-focused</strong> — Success measured by collective benefit</span></li>
+            <li><span class="checkmark">✓</span><span><strong>Sustainably profitable</strong> — Barakah in revenue through halal means</span></li>
+            <li><span class="checkmark">✓</span><span><strong>Purpose-driven</strong> — Clear mission serving Allah's pleasure</span></li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderAssessmentStep() {
+      return `
+        <div class="assessment-box">
+          <h3>Market Assessment</h3>
+          <p style="color:#4b5563; margin-bottom: 1rem; font-weight: 700;">
+            Understanding your current position helps us recommend the right Islamic business tools for your journey.
+          </p>
+
+          <div class="question-section">
+            <label class="question-label">What's your primary business focus right now?</label>
+            ${["starting","validating","scaling"].map(focus => `
+              <button class="option-button ${assessmentData.primaryFocus === focus ? "selected" : ""}"
+                      onclick="selectOption('primaryFocus','${focus}')">
+                <span style="text-transform:capitalize;">${focus} a new business venture</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="question-section">
+            <label class="question-label">What's your target audience size?</label>
+            ${["local","regional","global"].map(size => `
+              <button class="option-button ${assessmentData.audienceSize === size ? "selected" : ""}"
+                      onclick="selectOption('audienceSize','${size}')">
+                <span style="text-transform:capitalize;">${size} Muslim community</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="question-section" style="margin-bottom:0;">
+            <label class="question-label">Your technical comfort level?</label>
+            ${["beginner","intermediate","advanced"].map(level => `
+              <button class="option-button ${assessmentData.techLevel === level ? "selected" : ""}"
+                      onclick="selectOption('techLevel','${level}')">
+                <span style="text-transform:capitalize;">${level}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConceptStep() {
+      const concepts = getGeneratedConcepts();
+
+      return `
+        <div class="assessment-box">
+          <h3>Islamic App Concepts for You</h3>
+          <p style="color:#4b5563; margin-bottom: 1rem; font-weight: 700;">
+            Based on your assessment, here are app concepts that align with Islamic principles and your goals.
+          </p>
+
+          ${concepts.length === 0 ? `
+            <div class="empty-state">Complete the assessment to see personalized app concepts.</div>
+          ` : concepts.map(concept => `
+            <div class="concept-card ${selectedConcept?.name === concept.name ? "selected" : ""}"
+                 onclick='selectConcept(${JSON.stringify(concept).replace(/'/g,"&apos;")})'>
+              <div class="concept-header">
+                <h4>${concept.name}</h4>
+                ${selectedConcept?.name === concept.name ? `<span class="selected-check">✓</span>` : ""}
+              </div>
+              <p class="concept-detail"><strong>Foundation:</strong> ${concept.foundation}</p>
+              <div style="margin-bottom: 10px;">
+                <p style="font-size:12px; font-weight:900; color:#374151; margin-bottom: 6px; letter-spacing:.15px;">Key Features</p>
+                <ul class="features-list">
+                  ${concept.features.map(feature => `<li><span class="bullet">•</span>${feature}</li>`).join("")}
+                </ul>
+              </div>
+              <p style="font-size:13px; color:#0f3d2f; font-weight: 850;">
+                <strong>Target:</strong> ${concept.targetAudience}
+              </p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderStoryStep() {
+      const stories = getStoryFramework();
+
+      return `
+        <div class="assessment-box">
+          <h3>Your Story Framework</h3>
+          <p style="color:#4b5563; margin-bottom: 1rem; font-weight: 700;">
+            Effective Islamic marketing tells authentic stories that connect faith with practical solutions.
+          </p>
+
+          ${selectedConcept ? `
+            <div class="selected-concept-box">
+              <p>Selected Concept</p>
+              <p>${selectedConcept.name}</p>
+            </div>
+          ` : ""}
+
+          ${stories.length === 0 ? `
+            <div class="empty-state">Select an app concept to see recommended story frameworks.</div>
+          ` : stories.map(story => `
+            <div class="story-card">
+              <h4>${story.title}</h4>
+              <p class="story-detail"><strong>Framework:</strong> ${story.framework}</p>
+              <p class="conversion-path"><strong>Conversion Path:</strong> ${story.conversionPath}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderActionPlan() {
+      return `
+        <div class="action-header">
+          <h3>Your Islamic Business Action Plan</h3>
+          <p>Here's your personalized roadmap for building an Islamic business app that serves Allah and the Ummah.</p>
+        </div>
+
+        ${selectedConcept ? `
+          <div class="action-section green">
+            <h4>Week 1–2: Foundation & Planning</h4>
+            <ul class="action-list">
+              <li class="action-item">
+                <span class="action-icon green">✓</span>
+                <div>
+                  <p class="action-item-title">Refine your niyyah (intention)</p>
+                  <p class="action-item-desc">Document how ${selectedConcept.name} serves Allah and benefits the Ummah</p>
+                </div>
+              </li>
+              <li class="action-item">
+                <span class="action-icon green">✓</span>
+                <div>
+                  <p class="action-item-title">Validate with the community</p>
+                  <p class="action-item-desc">Interview 10 potential users from your target audience</p>
+                </div>
+              </li>
+              <li class="action-item">
+                <span class="action-icon green">✓</span>
+                <div>
+                  <p class="action-item-title">Create your MVP spec</p>
+                  <p class="action-item-desc">Define core features that deliver immediate value</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        ` : ""}
+
+        <div class="action-section teal">
+          <h4>Week 3–4: Build & Launch</h4>
+          <ul class="action-list">
+            <li class="action-item">
+              <span class="action-icon teal">✓</span>
+              <div>
+                <p class="action-item-title">Develop MVP</p>
+                <p class="action-item-desc">Build the minimum viable version focusing on core Islamic value proposition</p>
+              </div>
+            </li>
+            <li class="action-item">
+              <span class="action-icon teal">✓</span>
+              <div>
+                <p class="action-item-title">Create your story content</p>
+                <p class="action-item-desc">Write and publish your Islamic business story using the frameworks above</p>
+              </div>
+            </li>
+            <li class="action-item">
+              <span class="action-icon teal">✓</span>
+              <div>
+                <p class="action-item-title">Soft launch to community</p>
+                <p class="action-item-desc">Release to a small group of early adopters for feedback</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="action-section gold">
+          <h4>Month 2: Growth & Barakah</h4>
+          <ul class="action-list">
+            <li class="action-item">
+              <span class="action-icon gold">★</span>
+              <div>
+                <p class="action-item-title">Measure community impact</p>
+                <p class="action-item-desc">Track how your app strengthens Islamic practice and community bonds</p>
+              </div>
+            </li>
+            <li class="action-item">
+              <span class="action-icon gold">★</span>
+              <div>
+                <p class="action-item-title">Iterate based on feedback</p>
+                <p class="action-item-desc">Continuously improve while staying true to Islamic principles</p>
+              </div>
+            </li>
+            <li class="action-item">
+              <span class="action-icon gold">★</span>
+              <div>
+                <p class="action-item-title">Scale with intention</p>
+                <p class="action-item-desc">Grow your user base while maintaining quality and Islamic integrity</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kpi-box">
+          <h4>Community KPIs</h4>
+          <p>Measure success beyond revenue</p>
+          <ul class="kpi-list">
+            <li>• Mentorship connections made</li>
+            <li>• Halal business opportunities created</li>
+            <li>• Educational content consumption</li>
+            <li>• Ummah economic impact stories</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderStepContent() {
+      const contentDiv = document.getElementById("stepContent");
+
+      switch (currentStep) {
+        case 0:
+          contentDiv.innerHTML = renderFoundationStep();
+          break;
+        case 1:
+          contentDiv.innerHTML = renderAssessmentStep();
+          break;
+        case 2:
+          contentDiv.innerHTML = renderConceptStep();
+          break;
+        case 3:
+          contentDiv.innerHTML = renderStoryStep();
+          break;
+        case 4:
+          contentDiv.innerHTML = renderActionPlan();
+          break;
+      }
+
+      setStepHeader();
+    }
+
+    function updateNavigation() {
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.disabled = currentStep === steps.length - 1 || !canProceed();
+
+      if (currentStep === steps.length - 1) {
+        nextBtn.textContent = "Complete";
+      } else {
+        nextBtn.textContent = "Next →";
+      }
+    }
+
+    // Event Handlers
+    function selectOption(field, value) {
+      assessmentData[field] = value;
+      renderStepContent();
+      updateNavigation();
+    }
+
+    function selectConcept(concept) {
+      selectedConcept = concept;
+      renderStepContent();
+      updateNavigation();
+    }
+
+    function previousStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderProgressSteps();
+        renderStepContent();
+        updateNavigation();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < steps.length - 1 && canProceed()) {
+        currentStep++;
+        renderProgressSteps();
+        renderStepContent();
+        updateNavigation();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // Initialize
+    window.onload = function () {
+      renderProgressSteps();
+      renderStepContent();
+      updateNavigation();
+    };
+  </script>
+</body>
+</html>
